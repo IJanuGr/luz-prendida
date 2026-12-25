@@ -1,0 +1,19 @@
+{
+  "name": "luz-prendida",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "tipos": "tsc --noEmit",
+    "check": "npm run tipos && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
