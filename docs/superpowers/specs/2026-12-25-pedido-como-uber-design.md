@@ -61,7 +61,7 @@ Pedido para ahora (empieza dentro de las 6 horas):
 3. Minuto 15: si nadie aceptó, coordinación llama por teléfono y la familia lo sabe.
 4. Minuto 30: la familia recibe la verdad y opciones. El pedido sigue abierto.
 
-Pedido programado: la primera tiene 120 minutos sola, a las 8 horas entra coordinación, a las 24 horas se avisa a la familia.
+Pedido programado: la primera tiene 120 minutos sola, a las 8 horas entra coordinación, a las 24 horas se avisa a la familia. Si falta menos de dos días para la visita, esos tiempos se achican en proporción: la familia se entera, como muy tarde, a mitad de camino.
 
 Si nadie del círculo puede ir (falta papel, matrícula o encuentro), coordinación y la familia se enteran en el minuto 0.
 
