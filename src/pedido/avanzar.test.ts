@@ -1,24 +1,21 @@
 import { describe, expect, test } from 'vitest'
 import { avanzar, pedir, type Estado, type Evento, type Paso } from './avanzar.ts'
-import { palabraDelDia } from './palabra.ts'
 import type { Necesidad, Persona } from './tipos.ts'
 
-const secreto = 'solo-para-pruebas'
 const T0 = new Date('2027-01-12T13:00:00-03:00')
 const min = (n: number) => new Date(T0.getTime() + n * 60_000)
 const necesidad: Necesidad = { tarea: 'cuidado', inicio: min(240), horas: 4 }
 const cuidadora = (id: string): Persona => ({ id, rol: 'cuidadora', revisada: true, conoce: true })
 const circulo = ['laura', 'silvia', 'marta'].map(cuidadora)
-const palabra = palabraDelDia(secreto, 'elsa', necesidad.inicio)
 
 const nuevo = (c = circulo, n = necesidad) => pedir('elsa', n, c, T0)
 /** Aplica eventos en orden y devuelve el último paso. */
 const seguir = (e: Estado, ...evs: Evento[]): Paso =>
-  evs.reduce<Paso>((p, ev) => avanzar(p.estado, ev, secreto), { estado: e, efectos: [] })
+  evs.reduce<Paso>((p, ev) => avanzar(p.estado, ev), { estado: e, efectos: [] })
 const acepta = (quien: string, a = min(1)): Evento => ({ tipo: 'acepta', quien, a })
 const reloj = (n: number): Evento => ({ tipo: 'reloj', a: min(n) })
 const enCamino = () => seguir(nuevo().estado, acepta('laura'), { tipo: 'sale', quien: 'laura', minutos: 25, a: min(210) }).estado
-const enCasa = () => seguir(enCamino(), { tipo: 'llega', quien: 'laura', palabra, a: min(236) }).estado
+const enCasa = () => seguir(enCamino(), { tipo: 'llega', quien: 'laura', metros: 40, a: min(236) }).estado
 
 test('al pedir se le avisa a la primera', () => {
   const p = nuevo()
@@ -33,7 +30,7 @@ test('recorrido completo', () => {
   p = seguir(p.estado, { tipo: 'sale', quien: 'laura', minutos: 25, a: min(210) })
   expect(p.estado.paso).toBe('en_camino')
   expect(p.estado.llegaAprox).toEqual(min(235))
-  p = seguir(p.estado, { tipo: 'llega', quien: 'laura', palabra: palabra.toUpperCase(), a: min(236) })
+  p = seguir(p.estado, { tipo: 'llega', quien: 'laura', metros: 40, a: min(236) })
   expect(p.estado.paso).toBe('en_casa')
   expect(p.efectos).toEqual([{ tipo: 'avisar_familia', que: 'llego' }])
   p = seguir(p.estado, { tipo: 'termina', quien: 'laura', a: min(480) })
@@ -110,24 +107,34 @@ test('si nadie del círculo puede ir, se sabe en el minuto 0', () => {
   ])
 })
 
-describe('la puerta', () => {
-  const mal: Evento = { tipo: 'llega', quien: 'laura', palabra: 'perro', a: min(236) }
-  test('con otra palabra no entra', () => {
-    const p = seguir(enCamino(), mal)
+describe('la puerta y la llegada', () => {
+  const llega = (metros: number | null, quien = 'laura'): Evento => ({ tipo: 'llega', quien, metros, a: min(236) })
+  test('si no supo la palabra, coordinación llama ya y la familia se entera', () => {
+    const p = seguir(enCamino(), { tipo: 'no_supo_la_palabra', a: min(236) })
     expect(p.estado.paso).toBe('en_camino')
-    expect(p.error).toBe('Esa no es la palabra de hoy')
-    expect(p.efectos).toEqual([])
+    expect(p.efectos).toEqual([
+      { tipo: 'llamar_coordinacion', porque: 'palabra' },
+      { tipo: 'avisar_familia', que: 'palabra' },
+    ])
   })
-  test('a la tercera, coordinación llama a la casa', () => {
-    expect(seguir(enCamino(), mal, mal, mal).efectos).toEqual([{ tipo: 'llamar_coordinacion', porque: 'palabra' }])
+  test('a 200 metros o menos, la llegada vale sola', () => {
+    expect(seguir(enCamino(), llega(200)).efectos).toEqual([{ tipo: 'avisar_familia', que: 'llego' }])
+  })
+  test('lejos o sin ubicación, coordinación llama a la casa para confirmar', () => {
+    for (const metros of [201, null]) {
+      const p = seguir(enCamino(), llega(metros))
+      expect(p.estado.paso).toBe('en_casa')
+      expect(p.efectos).toEqual([
+        { tipo: 'llamar_coordinacion', porque: 'confirmar_llegada' },
+        { tipo: 'avisar_familia', que: 'llego_sin_confirmar' },
+      ])
+    }
   })
   test('solo quien aceptó puede marcar la llegada', () => {
-    expect(seguir(enCamino(), { tipo: 'llega', quien: 'silvia', palabra, a: min(236) }).error).toBe('Este pedido lo tiene otra persona')
+    expect(seguir(enCamino(), llega(40, 'silvia')).error).toBe('Este pedido lo tiene otra persona')
   })
-  test('en un turno que cruza la medianoche vale la palabra del día en que empieza', () => {
-    const noche = { ...necesidad, inicio: new Date('2027-01-12T23:50:00-03:00') }
-    const e = seguir(nuevo(circulo, noche).estado, reloj(300), acepta('laura', min(301)), { tipo: 'sale', quien: 'laura', minutos: 20, a: min(640) }).estado
-    expect(seguir(e, { tipo: 'llega', quien: 'laura', palabra, a: new Date('2027-01-13T00:05:00-03:00') }).estado.paso).toBe('en_casa')
+  test('primero marca que salió', () => {
+    expect(seguir(nuevo().estado, acepta('laura'), llega(40)).error).toBe('Primero marcá que saliste')
   })
 })
 

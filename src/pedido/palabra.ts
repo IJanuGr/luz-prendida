@@ -10,7 +10,3 @@ export function palabraDelDia(secreto: string, personaId: string, inicio: Date):
   const firma = createHmac('sha256', secreto).update(`${personaId}|${fechaArgentina(inicio)}`).digest()
   return PALABRAS[firma.readUInt32BE(0) % PALABRAS.length]!
 }
-
-const limpia = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase()
-
-export const mismaPalabra = (dicha: string, correcta: string): boolean => limpia(dicha) === limpia(correcta)

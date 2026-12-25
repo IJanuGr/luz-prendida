@@ -1,11 +1,11 @@
-import { mismaPalabra, palabraDelDia } from './palabra.ts'
 import { candidatas } from './quien-puede.ts'
 import { ronda, ventanas } from './rondas.ts'
 import type { Necesidad, Persona } from './tipos.ts'
 
 const MINUTO = 60_000
 const DEMORA = 15 * MINUTO
-const INTENTOS_DE_PALABRA = 3
+/** Hasta acá, la ubicación de quien toca "Llegué" prueba que está en la casa. */
+const CERCA = 200
 
 export type NombrePaso = 'buscando' | 'aceptado' | 'en_camino' | 'en_casa' | 'terminado' | 'cerrado' | 'cancelado'
 
@@ -21,7 +21,6 @@ export interface Estado {
   dijeronNo: string[]
   quien?: string
   llegaAprox?: Date
-  palabrasMal: number
   /** Lo que ya se avisó, para no repetirlo en cada vuelta del reloj. */
   avisado: { coordinacion: boolean; familia: boolean; demora: boolean }
 }
@@ -30,13 +29,17 @@ export type Evento =
   | { tipo: 'reloj'; a: Date }
   | { tipo: 'acepta' | 'rechaza' | 'termina' | 'cancela_ella'; quien: string; a: Date }
   | { tipo: 'sale'; quien: string; minutos: number; a: Date }
-  | { tipo: 'llega'; quien: string; palabra: string; a: Date }
-  | { tipo: 'le_pague' | 'cancela_familia'; a: Date }
+  /** `metros` hasta la casa, leído una sola vez. `null` si no dio permiso de ubicación. */
+  | { tipo: 'llega'; quien: string; metros: number | null; a: Date }
+  | { tipo: 'le_pague' | 'cancela_familia' | 'no_supo_la_palabra'; a: Date }
 
 export type Efecto =
   | { tipo: 'ofrecer' | 'ya_cubierto' | 'se_cancelo'; a: string[] }
-  | { tipo: 'llamar_coordinacion'; porque: 'nadie' | 'cancelo' | 'demora' | 'palabra' }
-  | { tipo: 'avisar_familia'; que: 'nadie' | 'acepto' | 'salio' | 'llego' | 'termino' | 'cancelo' | 'demora' }
+  | { tipo: 'llamar_coordinacion'; porque: 'nadie' | 'cancelo' | 'demora' | 'palabra' | 'confirmar_llegada' }
+  | {
+      tipo: 'avisar_familia'
+      que: 'nadie' | 'acepto' | 'salio' | 'llego' | 'llego_sin_confirmar' | 'termino' | 'cancelo' | 'demora' | 'palabra'
+    }
 
 export interface Paso {
   estado: Estado
@@ -55,7 +58,6 @@ export function pedir(personaId: string, necesidad: Necesidad, circulo: Persona[
       buscaDesde: a,
       ofrecidas: [],
       dijeronNo: [],
-      palabrasMal: 0,
       avisado: { coordinacion: false, familia: false, demora: false },
     },
     a,
@@ -87,7 +89,7 @@ function buscar(e: Estado, a: Date): Paso {
 
 const siguenEsperando = (e: Estado) => e.ofrecidas.filter((id) => !e.dijeronNo.includes(id))
 
-export function avanzar(e: Estado, ev: Evento, secreto: string): Paso {
+export function avanzar(e: Estado, ev: Evento): Paso {
   const mal = (error: string): Paso => ({ estado: e, efectos: [], error })
   const nada: Paso = { estado: e, efectos: [] }
 
@@ -138,6 +140,16 @@ export function avanzar(e: Estado, ev: Evento, secreto: string): Paso {
       if (e.paso === 'cerrado') return nada
       if (e.paso !== 'terminado') return mal('Se paga cuando la visita termina')
       return { estado: { ...e, paso: 'cerrado' }, efectos: [] }
+
+    case 'no_supo_la_palabra':
+      if (e.paso !== 'aceptado' && e.paso !== 'en_camino') return mal('No hay nadie por llegar')
+      return {
+        estado: e,
+        efectos: [
+          { tipo: 'llamar_coordinacion', porque: 'palabra' },
+          { tipo: 'avisar_familia', que: 'palabra' },
+        ],
+      }
   }
 
   // De acá para abajo, solo quien tiene el pedido.
@@ -154,13 +166,15 @@ export function avanzar(e: Estado, ev: Evento, secreto: string): Paso {
     case 'llega': {
       if (e.paso === 'aceptado') return mal('Primero marcá que saliste')
       if (e.paso !== 'en_camino') return mal('La llegada ya estaba marcada')
-      if (mismaPalabra(ev.palabra, palabraDelDia(secreto, e.personaId, e.necesidad.inicio)))
-        return { estado: { ...e, paso: 'en_casa' }, efectos: [{ tipo: 'avisar_familia', que: 'llego' }] }
-      const palabrasMal = e.palabrasMal + 1
+      const confirmada = ev.metros !== null && ev.metros <= CERCA
       return {
-        estado: { ...e, palabrasMal },
-        efectos: palabrasMal === INTENTOS_DE_PALABRA ? [{ tipo: 'llamar_coordinacion', porque: 'palabra' }] : [],
-        error: 'Esa no es la palabra de hoy',
+        estado: { ...e, paso: 'en_casa' },
+        efectos: confirmada
+          ? [{ tipo: 'avisar_familia', que: 'llego' }]
+          : [
+              { tipo: 'llamar_coordinacion', porque: 'confirmar_llegada' },
+              { tipo: 'avisar_familia', que: 'llego_sin_confirmar' },
+            ],
       }
     }
 
@@ -182,8 +196,7 @@ export function avanzar(e: Estado, ev: Evento, secreto: string): Paso {
           ofrecidas: orden,
           dijeronNo: [],
           buscaDesde: ev.a,
-          palabrasMal: 0,
-          avisado: { coordinacion: true, familia: false, demora: false },
+              avisado: { coordinacion: true, familia: false, demora: false },
         },
         efectos,
       }

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { mismaPalabra, palabraDelDia } from './palabra.ts'
+import { palabraDelDia } from './palabra.ts'
 
 const secreto = 'solo-para-pruebas'
 const a = (hora: string) => new Date(`${hora}-03:00`)
@@ -24,8 +24,7 @@ test('sin secreto no hay palabra', () => {
   expect(() => palabraDelDia('', 'elsa', a('2027-01-12T12:00:00'))).toThrow('Falta el secreto')
 })
 
-test('no importan mayúsculas, tildes ni espacios', () => {
-  expect(mismaPalabra(' LIMON ', 'limón')).toBe(true)
-  expect(mismaPalabra('melón', 'limón')).toBe(false)
-  expect(mismaPalabra('', 'limón')).toBe(false)
+test('en un turno que cruza la medianoche vale la palabra del día en que empieza', () => {
+  const empieza = a('2027-01-12T23:50:00')
+  expect(palabraDelDia(secreto, 'elsa', empieza)).toBe(palabraDelDia(secreto, 'elsa', a('2027-01-12T09:00:00')))
 })
