@@ -82,7 +82,7 @@ Una sola familia: **Hanken Grotesk**. Las cifras van alineadas (`tabular-nums`) 
 | Fondo | `#eff1f4` | `#0e1115` | La página |
 | Tarjeta | `#ffffff` | `#1a1f26` | Cada tema |
 | Gris de apoyo | `#f4f5f7` | `#242a33` | Un dato que acompaña, adentro de una tarjeta |
-| Borde de lo que se toca | `#868e9b` | `#76808e` | Campos y botones con borde |
+| Borde de lo que se toca | `#7c8492` | `#76808e` | Campos y botones con borde |
 
 El color siempre va con palabras. Quien no distingue el ámbar lee “Marta está con tu mamá”.
 
