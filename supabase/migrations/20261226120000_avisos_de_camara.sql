@@ -57,10 +57,11 @@ create table detecciones (
 create index on detecciones (alarma_id);
 create index on detecciones (recibida_a) where clip <> 'borrado';
 
--- Quién abrió cada clip. No se borra ni se cambia.
+-- Quién abrió cada clip. Queda aunque después saquen a esa persona de la lista: por eso guarda el nombre.
 create table clips_vistos (
   deteccion_id uuid not null references detecciones on delete cascade,
-  contacto_id uuid not null references contactos on delete cascade,
+  contacto_id uuid not null,
+  nombre text not null,
   a timestamptz not null
 );
 

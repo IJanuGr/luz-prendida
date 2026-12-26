@@ -234,6 +234,25 @@ describe('el clip', () => {
     expect((await b.query('select contacto_id, a from clips_vistos')).rows).toEqual([{ contacto_id: f.daniela, a: T0 }])
   })
 
+  test('si después la sacan de la lista, queda anotado que lo vio', async () => {
+    await ver(f.daniela)
+    await b.query('delete from contactos where id = $1', [f.daniela])
+    expect((await b.query('select nombre from clips_vistos')).rows).toEqual([{ nombre: 'Daniela' }])
+  })
+
+  test('con muchas detecciones, arriba queda la primera, y "Ver qué pasó" abre esa', async () => {
+    const primera = (await deteccion()).id
+    for (let m = 1; m <= 15; m++) {
+      ahora = new Date(T0.getTime() + m * 60_000)
+      await detecta(`otra${m}`, ahora.toISOString())
+      await camara({ tipo: 'clip', evento: `otra${m}` })
+    }
+    const html = await (await pagina(f.daniela)).text()
+    expect(html).toContain('<p class="cuando">16:42, en la cocina</p>')
+    expect(html).toContain(`<a class="b" href="?clip=${primera}">Ver qué pasó</a>`)
+    expect(html.match(/<li>/g)).toHaveLength(10)
+  })
+
   test('sin permiso no lo ve, aunque arme la dirección a mano. Coordinación tampoco', async () => {
     for (const quien of [f.martin, 'coordinacion']) {
       const html = await ver(quien)

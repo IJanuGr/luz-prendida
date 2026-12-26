@@ -42,7 +42,7 @@ Escribe en pantalla cada mensaje. Abrí el enlace que le llega a Daniela y tocá
 Para tenerlo prendido con una base de Supabase:
 
 1. Aplicá `supabase/migrations/` con `npx supabase db push`.
-2. En Storage, creá un depósito **privado** que se llame `clips`. Si es público, el servidor no arranca.
+2. En Storage, creá un depósito **privado** que se llame `clips`. Si es público, el servidor no guarda ningún clip.
 3. Copiá `.env.example` a `.env`, completalo y corré `npm run servidor`.
 4. Poné un monitor de afuera que mire `/salud` cada minuto. Si el servidor se cae, es lo único que te avisa.
 

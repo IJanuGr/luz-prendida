@@ -17,7 +17,7 @@ export interface Cuenta {
   total: number
 }
 
-const centavos = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100
+const centavos = (n: number) => Math.round(n * 100) / 100
 
 export function cuenta(d: Turno, t: Tarifa): Cuenta {
   if (!(d.horas > 0)) throw new Error('Las horas tienen que ser más que cero')

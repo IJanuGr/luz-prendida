@@ -15,7 +15,7 @@ if (dato('ENVIO') !== 'prueba') throw new Error('Por ahora ENVIO solo puede ser 
 
 const { apagar, puerto } = await prender({
   base: conectar(dato('DATABASE_URL')),
-  deposito: await depositoDeSupabase(dato('SUPABASE_URL'), dato('SUPABASE_LLAVE')),
+  deposito: depositoDeSupabase(dato('SUPABASE_URL'), dato('SUPABASE_LLAVE')),
   mandar: async (e) => console.log(`[prueba] ${e.llamar ? 'mensaje y llamada' : 'mensaje'} a ${e.telefono}: ${e.texto}`),
   secreto,
   url: dato('URL_PUBLICA').replace(/\/$/, ''),

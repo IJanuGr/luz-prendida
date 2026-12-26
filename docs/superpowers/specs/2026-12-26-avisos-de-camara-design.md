@@ -56,7 +56,7 @@ Una cámara desconectada es peor que no tener cámara, porque da una tranquilida
 - El aviso no espera al video. Suena primero y el clip llega después.
 - Lo ven solo los contactos con permiso de Elsa. Coordinación no lo ve.
 - Se abre con una dirección que dura 5 minutos. Queda anotado quién lo abrió y cuándo. El permiso se mira en ese momento: si Elsa lo saca, deja de verse en el acto.
-- El servidor no arranca si el depósito de los clips es público.
+- Si el depósito de los clips es público, el servidor no guarda ninguno. El aviso sale igual.
 - Se borra a los 7 días.
 - La base no acepta cámaras en el baño ni en el dormitorio, ni una cámara sin la fecha en que Elsa dio permiso.
 

@@ -138,10 +138,10 @@ export interface Vista {
   persona: string
   emergencias: string
   estado: Estado
-  /** El nombre de quien mira y el de quien la tiene. Para coordinación, "Coordinación". */
-  yo: string
+  /** El nombre de quien la tiene o la cerró. */
   quien?: string
   veClip: boolean
+  /** Las últimas y, al final, la primera: es la que disparó el aviso. */
   detecciones: { id: string; lugar: string; vista_a: Date; clip: 'esperando' | 'listo' | 'borrado'; ruta: string }[]
   contactos: { id: string; nombre: string; telefono: string }[]
 }
@@ -163,7 +163,9 @@ export async function mirar(b: Base, alarma: string, quien: string, ahora: Date)
   if (!yo && quien !== COORDINACION) return
   const { rows } = await b.query(
     `select d.id, c.lugar, d.vista_a, d.clip, d.camara_id from detecciones d join camaras c on c.id = d.camara_id
-     where d.alarma_id = $1 order by d.vista_a desc, d.id limit 10`,
+     where d.id in (select id from detecciones where alarma_id = $1 order by vista_a, id limit 1)
+        or d.id in (select id from detecciones where alarma_id = $1 order by vista_a desc, id desc limit 9)
+     order by d.vista_a desc, d.id desc`,
     [alarma],
   )
   const estado = leer(a.estado)
@@ -173,7 +175,6 @@ export async function mirar(b: Base, alarma: string, quien: string, ahora: Date)
     persona: a.nombre,
     emergencias: a.emergencias,
     estado,
-    yo: nombre(quien),
     quien: estado.quien && nombre(estado.quien),
     veClip: yo?.ve_clip ?? false,
     detecciones: rows.map((d) => ({ ...d, ruta: rutaDelClip(d.camara_id, d.id) })),
@@ -182,7 +183,10 @@ export async function mirar(b: Base, alarma: string, quien: string, ahora: Date)
 }
 
 export const anotarQueLoVio = (b: Base, deteccion: string, contacto: string, ahora: Date) =>
-  b.query('insert into clips_vistos (deteccion_id, contacto_id, a) values ($1, $2, $3)', [deteccion, contacto, ahora])
+  b.query(
+    'insert into clips_vistos (deteccion_id, contacto_id, nombre, a) select $1, id, nombre, $3 from contactos where id = $2',
+    [deteccion, contacto, ahora],
+  )
 
 export const existeLaCamara = async (b: Base, camara: string): Promise<boolean> =>
   (await b.query('select 1 from camaras where id = $1', [camara])).rows.length > 0

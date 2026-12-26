@@ -39,7 +39,7 @@ export function paginaDelAviso(v: Vista, quien: string, coordinacion: string, cl
   const cuando = (d: Date) => cuandoFue(d, ahora)
   const esMia = estado.quien === quien
   const abierta = estado.paso !== 'cerrada'
-  const conClip = v.veClip ? v.detecciones.find((d) => d.clip === 'listo') : undefined
+  const conClip = v.veClip ? v.detecciones.findLast((d) => d.clip === 'listo') : undefined
   const primera = v.detecciones.at(-1)
   const faltaMirar = conClip !== undefined && !clip && abierta && !esMia
 

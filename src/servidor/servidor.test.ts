@@ -89,13 +89,15 @@ describe('el depósito de Supabase', () => {
     return { url: `http://127.0.0.1:${(s.address() as AddressInfo).port}`, pedidos }
   }
 
-  test('no arranca si el depósito es público', async () => {
-    await expect(depositoDeSupabase((await falso(true)).url, 'llave')).rejects.toThrow('es público')
+  test('si el depósito es público, no se guarda ningún clip', async () => {
+    const { url, pedidos } = await falso(true)
+    await expect(depositoDeSupabase(url, 'llave').subir('c/d')).rejects.toThrow('es público')
+    expect(pedidos).toHaveLength(1)
   })
 
   test('pide las direcciones donde corresponde', async () => {
     const { url, pedidos } = await falso(false)
-    const d = await depositoDeSupabase(url, 'llave')
+    const d = depositoDeSupabase(url, 'llave')
     expect(await d.subir('c/d')).toBe(`${url}/storage/v1/object/upload/sign/clips/c/d?token=t`)
     expect(await d.ver('c/d')).toBe(`${url}/storage/v1/object/sign/clips/c/d?token=t`)
     await d.borrar(['c/d'])
