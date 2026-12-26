@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14213f">
+<title>Nota para avisar las vacaciones a tu cuidadora o empleada | Luz prendida</title>
+<meta name="description" content="Elegí la fecha y te queda la nota escrita para avisar las vacaciones de tu cuidadora o empleada de casa particular, con el último día para avisar y cuándo vuelve. Gratis.">
+<meta property="og:title" content="Nota para avisar las vacaciones de tu cuidadora">
+<meta property="og:description" content="Elegí la fecha. Te decimos hasta qué día avisarle y te queda la nota escrita.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_AR">
+<meta property="og:image" content="../comun/vista.png">
+<link rel="icon" href="../comun/icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="../comun/estilos.css">
+<style>
+.fechas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.fechas:empty{display:none}
+.fechas dt{color:var(--mut);font-size:15px}.fechas dd{font-weight:700;font-size:20px;line-height:1.25;letter-spacing:-.01em;margin-top:2px;text-wrap:balance}
+.puente{background:var(--card);border-radius:18px;padding:18px 16px 16px;margin:0 -8px;box-shadow:var(--som)}.puente p{margin:4px 0 14px;color:var(--mut)}
+.datos{padding-top:36px}.datos h2{font-size:24px;line-height:1.2;letter-spacing:-.015em;font-weight:700}.datos h3{margin:22px 0 2px}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}th{font-weight:400;color:var(--mut);font-size:15px}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header class="n"><div class="w">
+  <div class="top"><svg class="ven" data-e="2" width="19" height="24" viewBox="0 0 32 40" aria-hidden="true"><rect class="in" x="1.5" y="1.5" width="29" height="37" rx="3"/><path d="M16 2v36M2 16h28" fill="none"/></svg>Luz prendida</div>
+  <h1>Nota para avisar las vacaciones de tu cuidadora</h1>
+</div></header>
+<div class="t1">
+  <p class="baj">Elegí la fecha. Te decimos hasta qué día avisarle y te queda la nota escrita.</p>
+  <dl class="fechas" id="fechas" role="status" aria-live="polite"></dl>
+</div>
+<noscript><p class="w q">Esta página necesita JavaScript para armar los mensajes. Prendelo en tu navegador y volvé a abrirla.</p></noscript>
+<main class="w" id="form"></main>
+<section class="res" aria-live="polite"><div class="w" id="res"></div></section>
+<div class="w">
+  <section class="puente"><h2>¿Y quién va esos días?</h2><p>Anotá quién puede reemplazarla y mirá qué falta. Te queda un plan para mandar a tus hermanos.</p><a class="b" id="puente" href="../plan-b/">Armar el plan, gratis</a></section>
+  <section class="datos">
+    <h2>Lo que dice la ley</h2>
+    <h3>¿Cuántos días le tocan?</h3>
+    <p>Son días corridos. Se cuenta cuánto hace que trabaja hasta el 31 de diciembre.</p>
+    <table><thead><tr><th scope="col">Antigüedad</th><th scope="col">Días</th></tr></thead><tbody><tr><td>De 6 meses a 5 años</td><td>14</td></tr><tr><td>Más de 5 y hasta 10</td><td>21</td></tr><tr><td>Más de 10 y hasta 20</td><td>28</td></tr><tr><td>Más de 20</td><td>35</td></tr></tbody></table>
+    <p style="margin-top:10px">Si no llegó a los seis meses, le toca un día por cada 20 trabajados.</p>
+    <h3>¿Cuándo pueden empezar?</h3>
+    <p>Entre el 1 de noviembre y el 30 de marzo. Arrancan un lunes o su primer día de trabajo de la semana. Si cae feriado, el siguiente día hábil.</p>
+    <h3>¿Quién elige la fecha?</h3>
+    <p>La elige quien emplea, y avisa 20 días antes. Ella puede pedir partirlas, con un tramo de al menos dos tercios.</p>
+    <h3>¿Cuándo se pagan?</h3>
+    <p>Antes de que empiecen.</p>
+    <h3>¿Y si no le avisé?</h3>
+    <p>Hablen y escriban lo que acuerden. Si no le das fecha, ella puede tomárselas con un aviso formal, y tienen que terminar antes del 31 de mayo.</p>
+  </section>
+</div>
+<footer class="pie"><div class="w">
+  <div id="sigue"></div>
+  <p class="m">Lo que escribís queda en este teléfono. No lo vemos ni lo guardamos. Esta página informa y no reemplaza a un abogado ni a un contador.</p>
+  <p class="m">Fuente: artículos 29 a 33 de la <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/210000-214999/210489/norma.htm">Ley 26.844, de casas particulares</a>. Revisado el 25 de diciembre de 2026.</p>
+</div></footer>
+<script type="module" src="vacaciones.js"></script>
+</body>
+</html>

@@ -61,7 +61,7 @@ Pedido para ahora (empieza dentro de las 6 horas):
 3. Minuto 15: si nadie aceptó, coordinación llama por teléfono y la familia lo sabe.
 4. Minuto 30: la familia recibe la verdad y opciones. El pedido sigue abierto.
 
-Pedido programado: la primera tiene 120 minutos sola, a las 8 horas entra coordinación, a las 24 horas se avisa a la familia.
+Pedido programado: la primera tiene 120 minutos sola, a las 8 horas entra coordinación, a las 24 horas se avisa a la familia. Si falta menos de dos días para la visita, esos tiempos se achican en proporción: la familia se entera, como muy tarde, a mitad de camino.
 
 Si nadie del círculo puede ir (falta papel, matrícula o encuentro), coordinación y la familia se enteran en el minuto 0.
 
@@ -79,13 +79,15 @@ Reglas:
 
 - Solo puede aceptar alguien a quien se le avisó en ese pedido.
 - Solo quien aceptó puede marcar salida, llegada y fin.
-- Para marcar la llegada hace falta la palabra del día.
+- Para marcar la llegada hay que haber marcado la salida.
 - Se cierra cuando la familia marca que le pagó a ella. La calificación es opcional y de los dos lados.
 - Si pasaron 15 minutos de la hora pactada y no llegó, coordinación llama.
 
 ## La puerta
 
-La persona mayor pregunta la palabra del día. Quien va la ve en su teléfono recién cuando marca que salió. Cambia todos los días y por persona, según la fecha argentina en que empieza la visita. Si no la sabe, no se abre. A la tercera palabra equivocada, coordinación llama a la casa.
+La persona mayor pregunta la palabra del día. Quien va la ve en su teléfono recién cuando marca que salió. Cambia todos los días y por persona, según la fecha argentina en que empieza la visita. Si no la sabe, no se abre: con un toque se avisa, coordinación llama a la casa en el momento y la familia se entera.
+
+La palabra dice que quien está en la puerta es quien tiene que ser. No prueba la hora de llegada, porque ella ya la tenía. Para eso, al tocar "Llegué" se lee la ubicación una sola vez. A 200 metros o menos, vale. Si está más lejos o no dio permiso, coordinación llama a la casa para confirmar. No se la sigue en el camino.
 
 ## La plata
 

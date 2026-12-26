@@ -53,9 +53,9 @@
 
 **Archivos:** crear `src/pedido/palabra.ts`; prueba `src/pedido/palabra.test.ts`
 
-**Entrega:** `palabraDelDia(secreto: string, personaId: string, inicio: Date): string` y `mismaPalabra(a: string, b: string): boolean`
+**Entrega:** `palabraDelDia(secreto: string, personaId: string, inicio: Date): string`
 
-- [ ] Pruebas: misma fecha argentina a las 20:59 y 23:59 da la misma palabra; días seguidos y personas distintas cambian; "LIMON " vale por "limón"; sin secreto falla con mensaje claro.
+- [ ] Pruebas: misma fecha argentina a las 20:59 y 23:59 da la misma palabra; días seguidos y personas distintas cambian; sin secreto falla con mensaje claro.
 - [ ] Ver que falla, implementar con HMAC-SHA256, ver que pasa, commit.
 
 ### Tarea 4: La plata
@@ -71,9 +71,9 @@
 
 **Archivos:** crear `src/pedido/avanzar.ts`, `src/pedido/index.ts`; prueba `src/pedido/avanzar.test.ts`
 
-**Usa:** `candidatas`, `ventanas`, `ronda`, `palabraDelDia`, `mismaPalabra`.
-**Entrega:** `pedir(n: Necesidad, circulo: Persona[], a: Date): Paso` y `avanzar(e: Estado, ev: Evento, secreto: string): Paso`, donde `Paso = { estado: Estado; efectos: Efecto[]; error?: string }`
+**Usa:** `candidatas`, `ventanas`, `ronda`.
+**Entrega:** `pedir(n: Necesidad, circulo: Persona[], a: Date): Paso` y `avanzar(e: Estado, ev: Evento): Paso`, donde `Paso = { estado: Estado; efectos: Efecto[]; error?: string }`
 
-- [ ] Pruebas: recorrido feliz hasta `cerrado`; dos aceptan; acepta alguien sin aviso; llega con palabra mal tres veces; cancela ella y se reabre; cancela la familia antes y después de `en_casa`; demora de 15 minutos; el reloj pasa dos veces por el mismo minuto y no repite avisos; círculo sin nadie que pueda.
+- [ ] Pruebas: recorrido feliz hasta `cerrado`; dos aceptan; acepta alguien sin aviso; no supo la palabra; llega cerca, lejos y sin ubicación; cancela ella y se reabre; cancela la familia antes y después de `en_casa`; demora de 15 minutos; el reloj pasa dos veces por el mismo minuto y no repite avisos; círculo sin nadie que pueda.
 - [ ] Ver que falla, implementar, ver que pasa.
 - [ ] `npm run check` → tipos y pruebas en verde. Commit.

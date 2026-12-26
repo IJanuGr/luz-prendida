@@ -1,0 +1,34 @@
+# Se corre a mano: Actions > publicar web > Run workflow. Aceptar un pull request no publica nada.
+name: publicar web
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: publicar-web
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.subir.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - uses: actions/configure-pages@v5
+        id: pages
+      - run: node herramientas/armar-web.mjs
+        env:
+          WHATSAPP: ${{ vars.WHATSAPP }}
+          DIRECCION: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: subir

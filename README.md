@@ -2,7 +2,7 @@
 
 Pedir ayuda o cuidado para tu mamá o tu papá en menos de un minuto, con gente que ya conocen.
 
-**Estado:** empezando. Por ahora están las reglas del pedido, con sus pruebas. Todavía no hay pantallas ni base de datos.
+**Estado:** empezando. Están las reglas del pedido, con sus pruebas, y dos páginas gratis en `web/`. Todavía no hay app ni base de datos.
 
 ## Probarlo
 
@@ -21,3 +21,18 @@ npm run check
 
 - Qué se construye: [`docs/superpowers/specs`](docs/superpowers/specs)
 - En qué orden: [`docs/superpowers/plans`](docs/superpowers/plans)
+
+## Las dos páginas gratis
+
+- `web/plan-b/`: quién va si mañana falta la cuidadora. También arma los mensajes de la cuidadora, en `#cuidadora`.
+- `web/vacaciones/`: la nota para avisar las vacaciones, con el último día para avisar.
+
+Para verlas en tu máquina: `npx serve web`.
+
+Para publicarlas:
+
+1. En Settings > Pages, elegí **GitHub Actions** como fuente.
+2. En Settings > Secrets and variables > Actions > Variables, cargá `WHATSAPP` con el número del negocio. Si queda vacío, la página pide contestarle a quien pasó el enlace.
+3. En Actions, corré **publicar web**.
+
+Aceptar un pull request no publica nada.

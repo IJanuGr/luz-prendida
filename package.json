@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "tipos": "tsc --noEmit",
     "check": "npm run tipos && npm test"
   },
