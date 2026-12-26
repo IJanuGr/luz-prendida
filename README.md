@@ -20,6 +20,10 @@ npm run check
    Ponytail anota en tu computadora cuánto gastó cada tarea. No lo manda a ningún lado. Se apaga con `/plugin configure ponytail@ponytail`.
 3. Elegí una tarea de los [issues](../../issues) y pedile que la haga.
 
+Antes de aceptar un cambio que alguien va a usar, pedile primero “usá el agente qa” y después “usá el agente qac”. El primero lo prueba como una persona y anota las fallas. El segundo controla ese trabajo y decide si pasa. Están en `.claude/agents/`.
+
+Para manejar el navegador usan [webapp-testing](https://github.com/anthropics/skills/tree/main/skills/webapp-testing), la habilidad oficial de Anthropic, copiada en `.claude/skills/`. Hace falta una sola vez: `pip install playwright && playwright install chromium`.
+
 - Qué se construye: [`docs/superpowers/specs`](docs/superpowers/specs)
 - En qué orden: [`docs/superpowers/plans`](docs/superpowers/plans)
 
