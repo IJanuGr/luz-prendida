@@ -11,6 +11,7 @@ App argentina para pedir ayuda y cuidado para una persona mayor. Se usa como Ube
 
 - `docs/superpowers/specs/`: qué se construye y por qué. Si el código y el diseño no coinciden, manda el diseño.
 - `docs/superpowers/plans/`: en qué orden.
+- `docs/diseno-visual.md`: colores, tamaños, los siete estados y la lista para revisar. Leelo antes de tocar una pantalla.
 - `src/pedido/`: las reglas del pedido. Funciones puras: reciben datos, devuelven datos y una lista de efectos.
 - `web/`: las dos páginas gratis, sin compilar. Las reglas están en `web/comun/reglas.js` y sus pruebas en `src/web/`.
 - `privado/`: demo, prompts, precios y análisis legal. Git la ignora. Si no existe en esta máquina, pedíselo a Ian.

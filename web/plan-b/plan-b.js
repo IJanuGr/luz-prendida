@@ -1,6 +1,6 @@
 import { DIRECCION } from '../comun/contacto.js'
 import { $, ANTIGUEDAD, contacto, copiar, elegirFecha, esc, guardar, hoy, leer, limpiarMensajes, mandar, opciones } from '../comun/pagina.js'
-import { arranques, ella, esFecha, lista, mensajesCuidadora, notaVacaciones, planVacio, resultado, tareas, textoFamilia } from '../comun/reglas.js'
+import { arranques, barra, ella, esFecha, luces, mensajesCuidadora, notaVacaciones, planVacio, resultado, tareas, textoFamilia } from '../comun/reglas.js'
 
 let S = planVacio()
 const familia = () => S.modo === 'fam'
@@ -11,16 +11,22 @@ const ventana = (estado, texto) =>
   `<div class="v" data-e="${estado}"><svg viewBox="0 0 120 128" aria-hidden="true"><path d="M2 8h22v104H2zM96 8h22v104H96z" fill="#2b3a78"/><path d="M6 20h14M6 32h14M6 44h14M6 56h14M6 68h14M6 80h14M6 92h14M100 20h14M100 32h14M100 44h14M100 56h14M100 68h14M100 80h14M100 92h14" stroke="#3a4d99" stroke-width="4"/><path class="ma" d="M26 4h68v112H26z"/><path class="in" d="M31 9h58v102H31z"/><g class="per" fill="#17203a"><circle cx="60" cy="62" r="13"/><path d="M36 111c1-24 10-32 24-32s23 8 24 32z"/></g><path d="M60 9v102M31 48h58" stroke="#eef1fb" stroke-width="3"/><path d="M20 112h80v9H20z" fill="#eef1fb"/></svg>${esc(texto)}</div>`
 
 const pintarCasa = () => {
-  $('casa').innerHTML = familia()
-    ? S.personas.map((p, i) => ventana(lista(p) ? 2 : p.nombre.trim() ? 1 : 0, p.nombre.trim() || ['Primera', 'Segunda', 'Tercera'][i] || '')).join('')
-    : [['Vos', S.yo], ['Tu colega', S.colega], ['La familia', S.familiar]].map(([t = '', v = '']) => ventana(v.trim() ? 2 : 0, v.trim() || t)).join('')
+  const l = luces(S)
+  const nombres = familia() ? S.personas.map((p) => p.nombre) : [S.yo, S.colega, S.familiar]
+  const vacios = familia() ? ['Primera', 'Segunda', 'Tercera'] : ['Vos', 'Tu colega', 'La familia']
+  $('casa').innerHTML = nombres.map((n, i) => ventana(l[i] ?? 0, n.trim() || vacios[i] || '')).join('')
+}
+
+const pintarBarra = () => {
+  const b = barra(S)
+  $('barra').innerHTML = b ? `<div class="w"><span class="mini" aria-hidden="true">${b.luces.map((e) => `<i data-e="${e}"></i>`).join('')}</span><b>${b.texto}</b><a class="b" href="#res">${b.boton}</a></div>` : ''
 }
 
 const formFamilia = () => `
-<section class="q"><h2><label for="cuidadora" style="all:unset">¿Quién cuida hoy a tu mamá o tu papá?</label></h2><input class="t" id="cuidadora" type="text" autocomplete="off" maxlength="30" placeholder="Su nombre" value="${esc(S.cuidadora)}"></section>
+<section class="q"><h2><label for="cuidadora" style="all:unset">¿Quién cuida hoy a tu mamá o tu papá?</label></h2><input class="t" id="cuidadora" name="cuidadora" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="30" placeholder="Su nombre" value="${esc(S.cuidadora)}"></section>
 <section class="q"><h2>Mañana a las 8 avisa que no va. ¿Quién puede ir?</h2><p class="m">Familia, vecinos o una colega de ella. En el orden en que los llamarías.</p>${S.personas
   .map(
-    (p, i) => `<div class="p"><input class="t" id="p${i}" data-i="${i}" type="text" autocomplete="off" maxlength="30" aria-label="Persona ${i + 1}" placeholder="${['Primera persona', 'Segunda persona', 'Tercera persona'][i]}" value="${esc(p.nombre)}"><div class="op"><button type="button" data-i="${i}" data-f="seConocen" id="c${i}" aria-pressed="${p.seConocen}">Ya se conocen</button><button type="button" data-i="${i}" data-f="puede" id="s${i}" aria-pressed="${p.puede}">Puede un día de semana</button></div></div>`,
+    (p, i) => `<div class="p"><input class="t" id="p${i}" name="p${i}" data-i="${i}" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="30" aria-label="Persona ${i + 1}" placeholder="${['Primera persona', 'Segunda persona', 'Tercera persona'][i]}" value="${esc(p.nombre)}"><div class="op"><button type="button" data-i="${i}" data-f="seConocen" id="c${i}" aria-pressed="${p.seConocen}">Ya se conocen</button><button type="button" data-i="${i}" data-f="puede" id="s${i}" aria-pressed="${p.puede}">Puede un día de semana</button></div></div>`,
   )
   .join('')}</section>
 <section class="q"><h2>¿Alguna de esas personas tiene llave?</h2>${opciones('llave', S.llave, [['si', 'Sí'], ['no', 'No']])}</section>
@@ -29,7 +35,7 @@ ${hayFechas() ? `<section class="q"><h2>¿Cuándo se toma vacaciones ${esc(ella(
 <section class="q"><h2>¿Está registrada en ARCA?</h2>${opciones('registrada', S.registrada, [['si', 'Sí'], ['no', 'No'], ['nose', 'No sé']])}</section>`
 
 const formCuidadora = () => `
-<section class="q"><h2>Para que te vayas tranquila</h2><p class="m">Te armamos el mensaje para la familia y el de tu colega. Vos los leés, los cambiás y los mandás.</p><label for="yo">Tu nombre</label><input class="t" id="yo" type="text" autocomplete="off" maxlength="30" value="${esc(S.yo)}"><label for="colega">Una colega de confianza</label><input class="t" id="colega" type="text" autocomplete="off" maxlength="30" value="${esc(S.colega)}"><label for="familiar">Con quién hablás de la familia</label><input class="t" id="familiar" type="text" autocomplete="off" maxlength="30" value="${esc(S.familiar)}"></section>
+<section class="q"><h2>Para que te vayas tranquila</h2><p class="m">Te armamos el mensaje para la familia y el de tu colega. Vos los leés, los cambiás y los mandás.</p><label for="yo">Tu nombre</label><input class="t" id="yo" name="yo" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="30" value="${esc(S.yo)}"><label for="colega">Una colega de confianza</label><input class="t" id="colega" name="colega" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="30" value="${esc(S.colega)}"><label for="familiar">Con quién hablás de la familia</label><input class="t" id="familiar" name="familiar" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="30" value="${esc(S.familiar)}"></section>
 ${hayFechas() ? `<section class="q"><h2>¿Cuándo te querés ir?</h2>${elegirFecha(S.vacaciones, [['', 'Elegí'], ['no', 'Todavía no lo hablamos']])}</section>` : ''}
 <section class="q"><h2>¿Cuánto hace que trabajás con ellos?</h2>${opciones('dias', S.dias, ANTIGUEDAD)}</section>
 <section class="q"><h2>¿Se cubrirían entre las dos?</h2><p class="m">Ella va cuando faltás vos, y vos cuando falta ella.</p>${opciones('mutuo', S.mutuo, [['si', 'Sí'], ['no', 'No, solo ella a mí']])}</section>`
@@ -68,6 +74,7 @@ const pintarTapa = () => {
 
 const pintarResultado = () => {
   pintarCasa()
+  pintarBarra()
   limpiarMensajes()
   $('res').innerHTML = familia() ? resFamilia() : resCuidadora()
   guardar('planb', S)
@@ -113,3 +120,5 @@ if (antes?.personas?.length === 3) S = { ...planVacio(), ...antes }
 if (esFecha(S.vacaciones) && !arranques(hoy()).includes(S.vacaciones)) S.vacaciones = ''
 if (location.hash === '#cuidadora') S.modo = 'cui'
 pintarTodo()
+/* La barra sirve mientras se completa. Cuando el resultado ya está a la vista, se corre. */
+new IntersectionObserver(([x]) => $('barra').classList.toggle('fuera', !!x && (x.isIntersecting || x.boundingClientRect.top < 0))).observe($('res'))

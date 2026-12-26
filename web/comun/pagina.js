@@ -16,7 +16,7 @@ export const opciones = (campo, elegido, l) =>
 
 /** @param {string} elegida @param {string[][]} [antes] @param {string[][]} [despues] */
 export const elegirFecha = (elegida, antes = [], despues = []) =>
-  `<select class="t" id="vacaciones" aria-label="Fecha de las vacaciones">${[...antes, ...arranques(hoy()).map((d) => [d, `Desde el ${enPalabras(d)}`]), ...despues]
+  `<select class="t" id="vacaciones" name="vacaciones" aria-label="Fecha de las vacaciones">${[...antes, ...arranques(hoy()).map((d) => [d, `Desde el ${enPalabras(d)}`]), ...despues]
     .map(([v, t]) => `<option value="${v}"${elegida === v ? ' selected' : ''}>${t}</option>`)
     .join('')}</select><p class="m" style="font-size:15px;margin-top:8px">Si su semana no arranca el lunes, empiezan su primer día de trabajo de esa semana.</p>`
 

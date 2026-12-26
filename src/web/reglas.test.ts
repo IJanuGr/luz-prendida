@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   arranques,
   avisarHasta,
+  barra,
   enPalabras,
   mensajesCuidadora,
   notaVacaciones,
@@ -58,6 +59,24 @@ describe('qué tan armado está el plan', () => {
   })
   it('un nombre hecho de espacios no cuenta', () => {
     expect(resultado(plan({ personas: [{ ...laura, nombre: '  ' }, nadie, nadie] })).titulo).toBe('Empezá por la primera persona')
+  })
+})
+
+describe('la barra de abajo', () => {
+  it('no aparece hasta que alguien escribe un nombre', () => {
+    expect(barra(plan())).toBeNull()
+    expect(barra(plan({ cuidadora: 'Marta' }))).toBeNull()
+  })
+  it('prende una luz por cada persona lista y lo dice corto', () => {
+    expect(barra(plan({ personas: [laura, martin, nadie] }))).toEqual({ luces: [2, 1, 0], texto: 'Una persona lista', boton: 'Ver el plan' })
+    expect(barra(plan({ personas: [martin, nadie, nadie] }))?.texto).toBe('Nadie está listo todavía')
+    expect(barra(plan({ personas: [laura, laura, laura] }))?.texto).toBe('Tres personas listas')
+  })
+  it('avisa si nadie puede entrar', () => {
+    expect(barra(plan({ personas: [laura, laura, nadie], llave: 'no' }))?.texto).toBe('Falta la llave')
+  })
+  it('a la cuidadora le ofrece sus mensajes', () => {
+    expect(barra(plan({ modo: 'cui', yo: 'Marta', personas: [laura, laura, laura] }))).toEqual({ luces: [2, 0, 0], texto: 'Tus dos mensajes', boton: 'Verlos' })
   })
 })
 

@@ -18,6 +18,8 @@ La segunda lleva a la primera: después de avisar, falta saber quién va.
 | Botón de WhatsApp del negocio, si hay número cargado | Cuando el enlace se reenvía, quien lo recibe no sabe a quién escribirle |
 | Cada botón manda un mensaje distinto | Dice de qué página vino, sin medir a nadie |
 | El mensaje para los hermanos termina con el enlace | Quien lo recibe puede armar el suyo |
+| Una barra fija dice cuántas personas están listas y lleva al plan | El resultado queda abajo de seis preguntas, y sin eso no se sabe que ya está |
+| Las dos opciones de cada persona aparecen con el nombre | Seis botones vacíos parecen un trámite |
 | Publicar es un paso aparte | Aceptar código no pone nada en internet |
 
 ## Reglas de fechas

@@ -8,7 +8,7 @@ let S = { cuidadora: '', dias: '14', vacaciones: posibles.find((d) => avisarHast
 const pintarForm = () => {
   $('form').innerHTML = posibles.length
     ? `<section class="q"><h2>¿Desde cuándo se va?</h2>${elegirFecha(S.vacaciones)}</section>
-<section class="q"><h2><label for="cuidadora" style="all:unset">¿Cómo se llama?</label></h2><input class="t" id="cuidadora" type="text" autocomplete="off" maxlength="30" value="${esc(S.cuidadora)}"></section>
+<section class="q"><h2><label for="cuidadora" style="all:unset">¿Cómo se llama?</label></h2><input class="t" id="cuidadora" name="cuidadora" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="30" value="${esc(S.cuidadora)}"></section>
 <section class="q"><h2>¿Cuánto hace que trabaja con ustedes?</h2>${opciones('dias', S.dias, ANTIGUEDAD)}</section>`
     : ''
 }

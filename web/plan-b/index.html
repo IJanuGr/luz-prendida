@@ -2,7 +2,8 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17203a">
 <title>¿Quién va si mañana falta la cuidadora? Plan B gratis | Luz prendida</title>
 <meta name="description" content="En un minuto anotás quién puede reemplazar a la cuidadora de tu mamá o tu papá, ves qué falta y te queda un plan para mandar al grupo de la familia.">
 <meta property="og:title" content="¿Quién va si mañana ella falta?">
@@ -23,10 +24,13 @@
 .quien{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border-radius:14px;padding:6px;margin-top:22px}
 .quien button{min-height:48px;border-radius:10px;font-weight:600;padding:4px 8px;line-height:1.2}
 .p{background:var(--card);border-radius:14px;padding:14px;margin-top:10px}
-.p .t{margin:0;background:var(--bg)}.p .op button{background:none;font-size:16px;padding:4px 12px}
+.p .t{margin:0;background:var(--bg)}.p:has(:placeholder-shown) .op{display:none}.p .op button{background:none;font-size:16px;padding:4px 12px}
 .res ol{list-style:none}.res li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .res li small{display:block;font-size:15px;color:var(--mut);margin-top:2px}
 @media(max-width:420px){.res li{grid-template-columns:minmax(0,1fr);gap:0}.res li>b{color:var(--mut);font-size:15px}}
+.fija{position:fixed;inset:auto 0 0;z-index:2;background:#17203a;color:#fff;transition:transform .25s ease-out,visibility .25s}.fija:empty{display:none}.fija.fuera{transform:translateY(100%);visibility:hidden}
+.fija .w{display:flex;align-items:center;gap:12px;padding-block:10px calc(10px + env(safe-area-inset-bottom))}.fija b{flex:1;line-height:1.2}.fija .b{width:auto;flex:none;min-height:48px;background:#fff;color:#17203a}
+.mini{display:flex;gap:4px}.mini i{width:13px;height:18px;border-radius:2px;background:#4a5583;box-shadow:inset 0 0 0 2px #c0caea;transition:background-color .7s}.mini i[data-e="2"]{background:var(--luz);box-shadow:inset 0 0 0 2px #fff}
 </style>
 </head>
 <body>
@@ -36,6 +40,7 @@
   <p class="baj" id="baj">Un minuto. Cada persona lista prende una ventana, y te queda un plan para mandar al grupo de la familia.</p>
   <div class="casa" id="casa" role="status" aria-live="polite"></div>
 </div><div class="piso"></div></header>
+<noscript><p class="w q">Esta página necesita JavaScript para armar los mensajes. Prendelo en tu navegador y volvé a abrirla.</p></noscript>
 <main class="w" id="form"></main>
 <section class="res" aria-live="polite"><div class="w" id="res"></div></section>
 <footer class="pie"><div class="w">
@@ -43,6 +48,7 @@
   <p class="m">Lo que escribís queda en este teléfono. No lo vemos ni lo guardamos. La hoja ayuda a organizarse y no reemplaza a un abogado, un contador ni un médico. Ante una urgencia, llamá al 107 o al 911, según tu zona.</p>
   <p class="m">Las fechas y los días de vacaciones salen de los artículos 29 a 33 de la <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/210000-214999/210489/norma.htm">Ley 26.844, de casas particulares</a>.</p>
 </div></footer>
+<nav class="fija" id="barra" aria-label="Cómo va el plan"></nav>
 <script type="module" src="plan-b.js"></script>
 </body>
 </html>

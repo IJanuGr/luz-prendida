@@ -93,6 +93,20 @@ export const resultado = (p) => {
   return { titulo: 'Tenés un plan B de verdad', bajada: 'Tres personas que ya se conocen y pueden un día de semana.' }
 }
 
+/** Qué ventana se prende: 0 vacía, 1 con nombre, 2 lista y con luz. @param {Plan} p @returns {number[]} */
+export const luces = (p) =>
+  p.modo === 'cui' ? [p.yo, p.colega, p.familiar].map((x) => (x.trim() ? 2 : 0)) : p.personas.map((x) => (lista(x) ? 2 : con(x) ? 1 : 0))
+
+/** Lo que dice la barra fija de abajo. Nada, hasta que haya un nombre. @param {Plan} p */
+export const barra = (p) => {
+  const l = luces(p)
+  if (!l.some((x) => x > 0)) return null
+  if (p.modo === 'cui') return { luces: l, texto: 'Tus dos mensajes', boton: 'Verlos' }
+  const listas = l.filter((x) => x === 2).length
+  const texto = listas && p.llave === 'no' ? 'Falta la llave' : ['Nadie está listo todavía', 'Una persona lista', 'Dos personas listas', 'Tres personas listas'][listas]
+  return { luces: l, texto: texto ?? '', boton: 'Ver el plan' }
+}
+
 /**
  * @param {Plan} p
  * @param {string} hoy
