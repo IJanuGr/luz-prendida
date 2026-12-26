@@ -1,6 +1,0 @@
-export * from './avanzar.ts'
-export * from './palabra.ts'
-export * from './plata.ts'
-export * from './quien-puede.ts'
-export * from './rondas.ts'
-export * from './tipos.ts'

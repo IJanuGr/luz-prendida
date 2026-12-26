@@ -196,7 +196,7 @@ export function avanzar(e: Estado, ev: Evento): Paso {
           ofrecidas: orden,
           dijeronNo: [],
           buscaDesde: ev.a,
-              avisado: { coordinacion: true, familia: false, demora: false },
+          avisado: { coordinacion: true, familia: false, demora: false },
         },
         efectos,
       }
