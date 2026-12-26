@@ -92,6 +92,23 @@ Los valores viven en `web/comun/estilos.css`. La app usa los mismos.
 
 Se mueve lo que cambió de estado: la lámpara se prende cuando alguien llega. Dura dos segundos o menos y no se repite. Con “reducir movimiento” activado, el cambio aparece de golpe.
 
+## Qué contesta cada paso de un pedido
+
+La hija abre la app con una pregunta distinta en cada momento. La pantalla la contesta arriba de todo.
+
+| Momento | Qué quiere saber | Qué va primero |
+| --- | --- | --- |
+| Elegir | ¿Quién es? | Cuántas veces fue, cuánto cobra y su ficha. La foto nunca va sola: al lado van los datos comprobados |
+| Esperar | ¿Alguien se está ocupando? | Un registro con hora de cada paso: a quién se le preguntó y qué contestó |
+| En camino | ¿A qué hora llega? | La hora, y los botones para llamar o escribirle |
+| Durante la visita | ¿Está todo bien? | Cuándo entró y, si quien cuida quiere, una línea suya |
+| Al terminar | ¿Cómo la encontró? | El informe. Recién después, el pago |
+
+- **La línea durante la visita es voluntaria.** Si no la manda, no se nota, no se reclama y no cambia su lugar en la lista. Está cuidando, no informando.
+- **El orden de la lista lo cambia la familia**, desde la ficha de cada persona. La app no lo cambia sola.
+- **Un informe es un solo texto.** Lo que quien cuida escribe en su teléfono es lo que lee la hija, sin reescribirlo.
+- A la persona mayor se le avisa quién va, con foto y hora, en el mismo momento que a la hija.
+
 ## Los estados que faltan siempre
 
 Cada pantalla que pide o manda algo define estos siete antes de programarse:
@@ -145,6 +162,8 @@ Quien busca esto desconfía, y con razón. Cuando vender y usar bien se contradi
 - La crítica de la portada usó `ux-heuristics` y `refactoring-ui` de [wondelai/skills](https://github.com/wondelai/skills), e [impeccable](https://github.com/pbakaus/impeccable).
 - Simple y parecido a lo conocido: [Tuch y otros, 2012](https://research.google/pubs/the-role-of-visual-complexity-and-prototypicality-regarding-first-impression-of-websites-working-towards-understanding-aesthetic-judgments/), con 119 capturas de sitios reales.
 - La foto y la confianza: [Ert y otros, 2016](https://papers.ssrn.com/abstract=2624181), con avisos de Airbnb. El prejuicio, en la [repetición de Tilburg](https://research.tilburguniversity.edu/en/publications/the-effects-of-facial-attractiveness-and-trustworthiness-in-onlin/).
+- Qué quiere saber una familia antes, durante y después de que vaya alguien nuevo: [entrevistas sobre reemplazos en casa](https://pmc.ncbi.nlm.nih.gov/articles/PMC8075491). Fueron 18 personas en Estados Unidos, así que orienta y no prueba.
+- Mostrar el trabajo mientras se espera: [Buell y Norton, 2011](https://ideas.repec.org/a/inm/ormnsc/v57y2011i9p1564-1579.html).
 - La lista de lo que delata a una plantilla sale de [unslop](https://github.com/heydamir/unslop), y las reglas de celular, de [mobile-app-ui-design](https://github.com/ceorkm/mobile-app-ui-design).
 
 **Falta probarlo con familias y con personas mayores de verdad.** Hasta entonces, los topes de esta hoja son un punto de partida.
