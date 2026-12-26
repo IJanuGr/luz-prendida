@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17203a">
+<meta name="theme-color" content="#ffffff">
 <title>¿Quién va si mañana falta la cuidadora? Plan B gratis | Luz prendida</title>
 <meta name="description" content="En un minuto anotás quién puede reemplazar a la cuidadora de tu mamá o tu papá, ves qué falta y te queda un plan para mandar al grupo de la familia.">
 <meta property="og:title" content="¿Quién va si mañana ella falta?">
@@ -12,34 +12,32 @@
 <meta property="og:image" content="../comun/vista.png">
 <link rel="icon" href="../comun/icono.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@400;600;700&family=Rosario:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../comun/estilos.css">
 <style>
-.casa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:480px;margin:26px auto 0}
-.v{text-align:center;font-weight:600;font-size:15px;line-height:1.25;color:#c0caea;padding-bottom:16px;overflow-wrap:anywhere}
-.v svg{display:block;width:100%;height:auto;margin-bottom:10px}
-.v .in{fill:#26325c;transition:fill .7s}.v .per{opacity:0;transition:opacity .7s}.v .ma{fill:#0f1630;transition:fill .7s}
-.v[data-e="1"] .in{fill:#4a5583}.v[data-e="1"] .per{opacity:.55}
-.v[data-e="2"]{color:#fff}.v[data-e="2"] .in{fill:var(--luz)}.v[data-e="2"] .per{opacity:1}.v[data-e="2"] .ma{fill:#e8942a}
-.quien{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border-radius:14px;padding:6px;margin-top:22px}
-.quien button{min-height:48px;border-radius:10px;font-weight:600;padding:4px 8px;line-height:1.2}
-.p{background:var(--card);border-radius:14px;padding:14px;margin-top:10px}
-.p .t{margin:0;background:var(--bg)}.p:has(:placeholder-shown) .op{display:none}.p .op button{background:none;font-size:16px;padding:4px 12px}
-.res ol{list-style:none}.res li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.res li small{display:block;font-size:15px;color:var(--mut);margin-top:2px}
-@media(max-width:420px){.res li{grid-template-columns:minmax(0,1fr);gap:0}.res li>b{color:var(--mut);font-size:15px}}
-.fija{position:fixed;inset:auto 0 0;z-index:2;background:#17203a;color:#fff;transition:transform .25s ease-out,visibility .25s}.fija:empty{display:none}.fija.fuera{transform:translateY(100%);visibility:hidden}
-.fija .w{display:flex;align-items:center;gap:12px;padding-block:10px calc(10px + env(safe-area-inset-bottom))}.fija b{flex:1;line-height:1.2}.fija .b{width:auto;flex:none;min-height:48px;background:#fff;color:#17203a}
-.mini{display:flex;gap:4px}.mini i{width:13px;height:18px;border-radius:2px;background:#4a5583;box-shadow:inset 0 0 0 2px #c0caea;transition:background-color .7s}.mini i[data-e="2"]{background:var(--luz);box-shadow:inset 0 0 0 2px #fff}
+.casa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 24px}
+.v{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 10px;align-items:center;line-height:1.3}.v .ven{grid-row:1/3}
+.v b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:end}.v small{font-size:15px;color:var(--mut);align-self:start}.v[data-e="0"]{color:var(--mut)}.v[data-e="0"] b{font-weight:400;grid-row:1/3;align-self:center}
+@media(max-width:400px){.v{grid-template-columns:minmax(0,1fr);gap:4px}.v .ven,.v[data-e="0"] b{grid-row:auto;align-self:start}}
+.quien{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ctl);border-radius:8px;overflow:hidden;margin-bottom:24px}
+.quien button{min-height:48px;font-weight:600;padding:4px 8px;line-height:1.2}.quien button+button{border-left:1px solid var(--ctl)}.quien [aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--hoja)}
+.p .op{margin-bottom:8px}.p:has(:placeholder-shown) .op{display:none}
+.p .op [aria-pressed=true]::before{content:"";display:inline-block;width:5px;height:10px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-1px);margin-right:9px}
+.res ol{list-style:none;margin-top:8px}.res li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}.res li:first-child{border-top:0}
+.res li>b{font-weight:400;color:var(--mut)}.res li small{display:block;font-size:15px;color:var(--mut);margin-top:2px}
+@media(max-width:420px){.res li{grid-template-columns:minmax(0,1fr);gap:0}}
+.fija{position:fixed;inset:auto 0 0;z-index:2;background:var(--bg);border-top:1px solid var(--line);transition:transform .25s ease-out,visibility .25s}.fija:empty{display:none}.fija.fuera{transform:translateY(100%);visibility:hidden}
+.fija .w{display:flex;align-items:center;gap:12px;padding-block:10px calc(10px + env(safe-area-inset-bottom))}.fija b{flex:1;line-height:1.25}.fija .b{width:auto;flex:none;min-height:46px}
+.mini{display:flex;gap:4px}.mini i{width:12px;height:16px;border-radius:2px;box-shadow:inset 0 0 0 1.5px var(--ctl);transition:background-color .6s}.mini i[data-e="2"]{background:var(--luz);box-shadow:inset 0 0 0 1.5px var(--ink)}
 </style>
 </head>
 <body>
+<div class="top"><div class="w"><svg class="ven" data-e="2" width="19" height="24" viewBox="0 0 32 40" aria-hidden="true"><rect class="in" x="1.5" y="1.5" width="29" height="37" rx="3"/><path d="M16 2v36M2 16h28" fill="none"/></svg>Luz prendida</div></div>
 <header class="n"><div class="w">
-  <p class="marca">Luz prendida</p>
   <h1 id="tit">¿Quién va si mañana ella falta?</h1>
   <p class="baj" id="baj">Un minuto. Cada persona lista prende una ventana, y te queda un plan para mandar al grupo de la familia.</p>
   <div class="casa" id="casa" role="status" aria-live="polite"></div>
-</div><div class="piso"></div></header>
+</div></header>
 <noscript><p class="w q">Esta página necesita JavaScript para armar los mensajes. Prendelo en tu navegador y volvé a abrirla.</p></noscript>
 <main class="w" id="form"></main>
 <section class="res" aria-live="polite"><div class="w" id="res"></div></section>

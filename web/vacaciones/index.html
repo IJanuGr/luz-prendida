@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17203a">
+<meta name="theme-color" content="#ffffff">
 <title>Nota para avisar las vacaciones a tu cuidadora o empleada | Luz prendida</title>
 <meta name="description" content="Elegí la fecha y te queda la nota escrita para avisar las vacaciones de tu cuidadora o empleada de casa particular, con el último día para avisar y cuándo vuelve. Gratis.">
 <meta property="og:title" content="Nota para avisar las vacaciones de tu cuidadora">
@@ -12,24 +12,23 @@
 <meta property="og:image" content="../comun/vista.png">
 <link rel="icon" href="../comun/icono.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@400;600;700&family=Rosario:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../comun/estilos.css">
 <style>
-.n h1{max-width:15ch;font-size:clamp(36px,9.6vw,52px)}
-.fechas{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px;padding:20px 0 24px;border-top:1px solid #3a467a}
-.fechas dt{color:#c0caea;font-size:15px}.fechas dd{font:700 24px/1.12 Rosario,system-ui,sans-serif;margin-top:4px;text-wrap:balance}
-.datos{padding-top:34px}.datos h2{font-size:28px}.datos h3{font-size:21px;margin:24px 0 6px}
-table{width:100%;border-collapse:collapse;margin-top:8px}td,th{text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.puente{background:#17203a;color:#fff;border-radius:16px;padding:24px 20px;margin-top:34px}.puente h2{font-size:27px}.puente p{margin:8px 0 16px;color:#d3dbf3}.puente .b{background:#fff;color:#17203a}
+.fechas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 24px}.fechas:empty{display:none}
+.fechas dt{color:var(--mut);font-size:15px}.fechas dd{font-weight:600;font-size:19px;line-height:1.3;letter-spacing:-.01em;margin-top:2px;text-wrap:balance}
+.puente{border:1px solid var(--line);border-radius:12px;padding:18px 16px 16px;margin-top:28px;box-shadow:0 1px 2px #0000000a,0 8px 24px #0000000d}.puente p{margin:4px 0 14px;color:var(--mut)}
+.datos{padding-top:36px}.datos h2{font-size:24px;line-height:1.2;letter-spacing:-.015em;font-weight:700}.datos h3{margin:22px 0 2px}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}th{font-weight:400;color:var(--mut);font-size:15px}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
+<div class="top"><div class="w"><svg class="ven" data-e="2" width="19" height="24" viewBox="0 0 32 40" aria-hidden="true"><rect class="in" x="1.5" y="1.5" width="29" height="37" rx="3"/><path d="M16 2v36M2 16h28" fill="none"/></svg>Luz prendida</div></div>
 <header class="n"><div class="w">
-  <p class="marca">Luz prendida</p>
   <h1>Nota para avisar las vacaciones de tu cuidadora</h1>
   <p class="baj">Elegí la fecha. Te decimos hasta qué día avisarle y te queda la nota escrita.</p>
   <dl class="fechas" id="fechas" role="status" aria-live="polite"></dl>
-</div><div class="piso"></div></header>
+</div></header>
 <noscript><p class="w q">Esta página necesita JavaScript para armar los mensajes. Prendelo en tu navegador y volvé a abrirla.</p></noscript>
 <main class="w" id="form"></main>
 <section class="res" aria-live="polite"><div class="w" id="res"></div></section>

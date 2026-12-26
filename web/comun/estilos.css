@@ -1,38 +1,38 @@
-:root{color-scheme:light dark;--bg:light-dark(#f2f4fa,#0e1430);--card:light-dark(#fff,#1a2249);--ink:light-dark(#17203a,#eef1fb);--mut:light-dark(#535d79,#aab5d8);--line:light-dark(#cfd6e6,#3a467a);--pri:light-dark(#22306b,#eef1fb);--onpri:light-dark(#fff,#17203a);--luz:#ffb340}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111419);--sup:light-dark(#f3f4f6,#1b1f26);--ink:light-dark(#15181d,#eceef1);--mut:light-dark(#59606c,#a3a9b4);--line:light-dark(#e2e4e9,#2b303a);--ctl:light-dark(#878e9b,#717987);--pri:light-dark(#1f3f94,#e6eaf5);--onpri:light-dark(#fff,#15181d);--tint:light-dark(#eef2fc,#1d2740);--hoja:light-dark(#1f3f94,#a5b9f5);--luz:#f2a51f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Asap,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Rosario,system-ui,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.012em;margin:0;text-wrap:balance;font-variant-numeric:lining-nums}
-p,ol,ul,dl,dd{margin:0;padding:0}a{color:inherit}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}a,button,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}html{scroll-padding:16px 0 96px;scroll-behavior:smooth}
-:focus-visible{outline:3px solid #7fa0ff;outline-offset:2px}
-.w{max-width:640px;margin:auto;padding:0 20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(29px,8.2vw,40px);line-height:1.14;letter-spacing:-.02em;font-weight:700}
+h2{font-size:18px;line-height:1.35;letter-spacing:-.004em}h3{font-size:16px;line-height:1.4}
+p,ol,ul,dl,dd{margin:0;padding:0}p{text-wrap:pretty}b{font-weight:600}a{color:inherit}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}a,button,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html{scroll-padding:16px 0 96px;scroll-behavior:smooth}
+:focus-visible{outline:2px solid light-dark(#1f6fd6,#8bbcff);outline-offset:2px}
+.w{max-width:600px;margin:auto;padding:0 20px}
 .m{color:var(--mut)}
-.b{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:54px;border-radius:12px;padding:8px 16px;font-weight:700;background:var(--pri);color:var(--onpri);text-decoration:none}
-.b.s{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.b{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:52px;border-radius:8px;padding:8px 16px;font-weight:600;background:var(--pri);color:var(--onpri);text-decoration:none}
+.b.s{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ctl)}
+button:active,.b:active{opacity:.86}
+@media (hover:hover){.b:hover{opacity:.92}.b.s:hover,.op button:hover{background:var(--sup)}}
 
-button:active,.b:active{transform:scale(.98)}
-@media (hover:hover){.b:hover{filter:brightness(1.14)}.b.s:hover,.op button:hover{background:light-dark(#e6eaf6,#222b57)}}
+/* arriba */
+.top{border-bottom:1px solid var(--line)}.top .w{display:flex;align-items:center;gap:9px;min-height:54px;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.n{padding-top:28px}.n .baj{margin-top:10px;color:var(--mut)}
+.ven rect,.ven path{stroke:currentColor;stroke-width:2.5}.ven .in{fill:transparent;transition:fill .6s}.ven[data-e="2"] .in{fill:var(--luz)}
 
-/* tapa azul noche */
-.n{background:#17203a;color:#fff;padding-top:26px}
-.n .marca{font:700 18px/1 Rosario,system-ui,sans-serif;margin-bottom:20px}
-.n h1{font-size:clamp(38px,10.5vw,54px);max-width:12ch}
-.n .baj{margin-top:12px;max-width:36ch;color:#d3dbf3}
-.piso{height:14px;background:#0f1630}
-
-/* formulario */
-.q{padding-top:30px}.q h2{font-size:25px;margin-bottom:4px}.q>.m{margin-bottom:12px}
-.t{width:100%;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:10px 14px;margin-top:10px}
-.op{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.op button{min-height:48px;padding:4px 16px;border-radius:10px;font-weight:600;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
-[aria-pressed=true]{background:var(--pri)!important;color:var(--onpri)!important;box-shadow:none!important}
-label{display:block;font-weight:600;margin-top:16px}
+/* formulario: una pregunta por tramo */
+.q{padding:24px 0;border-top:1px solid var(--line)}.q>.m{margin-top:2px;font-size:15px}
+.t{width:100%;min-height:50px;border-radius:8px;border:1px solid var(--ctl);background:var(--bg);padding:11px 12px;margin-top:12px}
+label{display:block;font-weight:600;font-size:15px;margin-top:16px}label+.t{margin-top:6px}
+.op{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.op button{min-height:46px;padding:4px 14px;border-radius:8px;font-weight:500;box-shadow:inset 0 0 0 1px var(--ctl)}
+.op [aria-pressed=true],.quien [aria-pressed=true]{background:var(--tint);color:var(--hoja);box-shadow:inset 0 0 0 2px var(--hoja);font-weight:600}
 
 /* resultado y mensajes */
-.res{background:var(--card);margin-top:36px;padding:32px 0 30px}
-.res h2{font-size:33px}.res h3{font-size:23px;margin:28px 0 4px}
-.msj{white-space:pre-wrap;overflow-wrap:anywhere;background:light-dark(#d6e0fb,#35468a);border-radius:18px 18px 5px 18px;padding:14px 16px;margin:14px 0 12px;font-size:16px}
+.res{background:var(--sup);padding:28px 0 32px}
+.res h2{font-size:24px;line-height:1.2;letter-spacing:-.015em;font-weight:700}.res h3{font-size:18px;margin:28px 0 0}
+.msj{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0}
 .dos{display:grid;gap:10px}
-.pie{padding:30px 0 calc(44px + env(safe-area-inset-bottom))}.pie h2{font-size:26px;margin-bottom:8px}.pie p+p{margin-top:12px}#sigue{margin-bottom:20px}.pie .b{margin:16px 0}.pie .m{font-size:15px}
+.pie{padding:30px 0 calc(44px + env(safe-area-inset-bottom))}.pie h2{margin-bottom:6px}.pie p+p{margin-top:12px}#sigue{margin-bottom:28px}.pie .b{margin:16px 0}.pie .m{font-size:15px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

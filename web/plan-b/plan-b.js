@@ -8,7 +8,7 @@ const hayFechas = () => arranques(hoy()).length > 0
 
 /** 0 vacía, 1 con nombre, 2 lista y con luz. @param {number} estado @param {string} texto */
 const ventana = (estado, texto) =>
-  `<div class="v" data-e="${estado}"><svg viewBox="0 0 120 128" aria-hidden="true"><path d="M2 8h22v104H2zM96 8h22v104H96z" fill="#2b3a78"/><path d="M6 20h14M6 32h14M6 44h14M6 56h14M6 68h14M6 80h14M6 92h14M100 20h14M100 32h14M100 44h14M100 56h14M100 68h14M100 80h14M100 92h14" stroke="#3a4d99" stroke-width="4"/><path class="ma" d="M26 4h68v112H26z"/><path class="in" d="M31 9h58v102H31z"/><g class="per" fill="#17203a"><circle cx="60" cy="62" r="13"/><path d="M36 111c1-24 10-32 24-32s23 8 24 32z"/></g><path d="M60 9v102M31 48h58" stroke="#eef1fb" stroke-width="3"/><path d="M20 112h80v9H20z" fill="#eef1fb"/></svg>${esc(texto)}</div>`
+  `<div class="v" data-e="${estado}"><svg class="ven" data-e="${estado}" width="26" height="32" viewBox="0 0 32 40" aria-hidden="true"><rect class="in" x="1.5" y="1.5" width="29" height="37" rx="3"/><path d="M16 2v36M2 16h28" fill="none"/></svg><b>${esc(texto)}</b>${estado && familia() ? `<small>${estado === 2 ? 'Puede ir' : 'Le falta algo'}</small>` : ''}</div>`
 
 const pintarCasa = () => {
   const l = luces(S)
